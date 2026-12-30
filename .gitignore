@@ -1,7 +1,4 @@
-# 打包产物（体积大，不进仓库）
-dist/
-build/
-*.spec.bak
+# 打包产物按用户要求随仓库提交（dist/ 不排除）
 
 # Python 运行环境与缓存
 .venv/
