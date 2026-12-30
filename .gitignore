@@ -1,0 +1,17 @@
+# 打包产物（体积大，不进仓库）
+dist/
+build/
+*.spec.bak
+
+# Python 运行环境与缓存
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# 系统与编辑器杂项
+Thumbs.db
+desktop.ini
+.DS_Store
+.idea/
+.vscode/
