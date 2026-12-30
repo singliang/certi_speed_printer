@@ -216,24 +216,6 @@ EXE 放在只读目录（如光盘、Program Files 无写权限）时不会崩�
 
 ## 十、开发与打包
 
-开发环境为项目内虚拟环境 `.venv`，**首次拉代码先跑安装脚本**（自动建 `.venv`、装依赖、自检）：
-
-```powershell
-cd D:\soft\CertiSpeed
-.\setup_env.bat                 # 双击也行：建 .venv + 装 requirements + 跑 main.py --selftest
-.\setup_env.bat -Recreate       # 环境乱了：删掉 .venv 重装
-.\setup_env.bat -PythonPath "D:\Python\Python312\python.exe"   # 指定解释器
-.\setup_env.bat -IndexUrl "https://pypi.tuna.tsinghua.edu.cn/simple"  # 网络慢换镜像
-```
-
-装好之后：
-
-```powershell
-& ".\.venv\Scripts\python.exe" main.py                   # 启动界面
-& ".\.venv\Scripts\python.exe" main.py --selftest --full  # 无界面自检（含 WPS→PDF、PDF→PNG 预览渲染）
-& ".\.venv\Scripts\python.exe" tools\qa_preview.py       # 预览窗口自动校验（需 WPS）
-& ".\.venv\Scripts\pyinstaller.exe" build.spec --noconfirm  # 打包，产物 dist\证书奖状速打_<版本>.exe
-```
 
 `setup_env.ps1` 是脚本本体（`setup_env.bat` 只是双击用的包装）。**统一用 Python 3.12**，找解释器的顺序：`-PythonPath` → `D:\Python\Python312\python.exe` → `D:\python\python3.12\python.exe` → 用户目录 / `C:\` 下的 3.12 → `py -3.12`；都找不到就报错提示装 3.12，不会拿 3.13/3.14 凑数。`.venv` 已存在时默认复用，只补装依赖。
 
